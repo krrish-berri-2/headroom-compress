@@ -5,7 +5,7 @@ ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 HF_HOME=/opt/hf-cache HEADROOM_TELEMET
 ARG HEADROOM_VERSION=0.28.0
 RUN pip install "headroom-ai[proxy]==${HEADROOM_VERSION}"
 
-RUN useradd -u 1000 -m app && chown -R app:app ${HF_HOME}
+RUN useradd -u 1000 -m app && mkdir -p ${HF_HOME} && chown -R app:app ${HF_HOME}
 USER app
 EXPOSE 8787
 ENV HF_HUB_OFFLINE=1
